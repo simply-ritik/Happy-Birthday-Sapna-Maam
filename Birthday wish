@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Birthday, Sapna Ma'am! 🎂</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #5c1b34;
+            --primary-light: #8e3251;
+            --accent: #d4af37;
+            --accent-gold: #c59b27;
+            --bg-rose: #fff9f6;
+            --bg-blush: #fdf0eb;
+            --text-dark: #2c1a1f;
+            --text-muted: #5a454b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff5f0 0%, #fef0e9 50%, #f7e1d7 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom) 12px;
+        }
+
+        html {
+            height: -webkit-fill-available;
+        }
+
+        /* Ambient animated falling petals */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .ambient-petal {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,192,203,0.6) 0%, rgba(255,182,193,0) 70%);
+            border-radius: 50% 0 50% 50%;
+            animation: fall 12s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) translateX(60px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container & Stage */
+        .stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Envelope Interactive Element */
+        .envelope-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+        }
+
+        .envelope-wrapper.hidden {
+            display: none;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 2.7;
+            background: #f7dcd0;
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(112, 43, 67, 0.18);
+            overflow: visible;
+        }
+
+        .envelope .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(50vw - 12px) solid transparent;
+            border-right: calc(50vw - 12px) solid transparent;
+            border-top: calc(0.35 * (100vw - 24px)) solid #e8bba7;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.08));
+        }
+
+        @media (min-width: 440px) {
+            .envelope .flap-top {
+                border-left: 208px solid transparent;
+                border-right: 208px solid transparent;
+                border-top: 145px solid #e8bba7;
+            }
+        }
+
+        .envelope .flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(50vw - 12px) solid #f2cfbf;
+            border-right: calc(50vw - 12px) solid #f2cfbf;
+            border-bottom: calc(0.32 * (100vw - 24px)) solid #e3b09a;
+            z-index: 4;
+            border-radius: 0 0 14px 14px;
+        }
+
+        @media (min-width: 440px) {
+            .envelope .flap-bottom {
+                border-left: 208px solid #f2cfbf;
+                border-right: 208px solid #f2cfbf;
+                border-bottom: 133px solid #e3b09a;
+            }
+        }
+
+        .envelope .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -15%);
+            width: 68px;
+            height: 68px;
+            background: radial-gradient(circle, #b82a51 0%, #7e1633 100%);
+            border-radius: 50%;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f7d281;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.3);
+            animation: pulse-seal 2s infinite ease-in-out;
+            transition: all 0.4s ease;
+        }
+
+        @keyframes pulse-seal {
+            0%, 100% { transform: translate(-50%, -15%) scale(1); }
+            50% { transform: translate(-50%, -15%) scale(1.06); }
+        }
+
+        .envelope-prompt {
+            margin-top: 22px;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            animation: blink 1.8s infinite;
+            background: rgba(255,255,255,0.7);
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.7; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-2px); }
+        }
+
+        /* CARD MAIN CONTAINER - Optimized for iPhone & Android screen heights */
+        .card-container {
+            width: 100%;
+            max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+            background: #fffdfb;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(112, 43, 67, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 24px 20px;
+            position: relative;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: none;
+            transform: scale(0.9) translateY(30px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .card-container.visible {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Inner ornamental borders */
+        .card-inner-border {
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            pointer-events: none;
+            border-radius: 12px;
+        }
+
+        .card-inner-border::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            right: 3px;
+            border: 1px dashed rgba(212, 175, 55, 0.18);
+            border-radius: 10px;
+        }
+
+        /* Header typography */
+        .wish-header {
+            text-align: center;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .wish-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.2rem;
+            color: #b33857;
+            line-height: 1.1;
+        }
+
+        .wish-name {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #5c1b34;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 8px;
+            margin-top: -2px;
+        }
+
+        .wish-name::after {
+            content: '✿ ❀ ✿';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+        }
+
+        /* Cake Section */
+        .cake-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 14px 0;
+            position: relative;
+        }
+
+        .interactive-cake {
+            width: 125px;
+            height: 100px;
+            position: relative;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: transform 0.25s ease;
+        }
+
+        .interactive-cake:active {
+            transform: scale(0.96);
+        }
+
+        .candle {
+            position: absolute;
+            width: 9px;
+            height: 34px;
+            background: linear-gradient(to right, #ffd56b, #ff9e42);
+            left: 50%;
+            transform: translateX(-50%);
+            top: -30px;
+            border-radius: 4px 4px 0 0;
+            z-index: 10;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 5px;
+            background: #333;
+            top: -5px;
+            left: 3.5px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 13px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #ffea4a 0%, #ff7700 60%, transparent 90%);
+            border-radius: 50% 50% 20% 20%;
+            top: -25px;
+            left: -2px;
+            animation: flicker 0.6s infinite alternate, glow 1.2s infinite alternate;
+            cursor: pointer;
+            transform-origin: bottom center;
+            z-index: 11;
+        }
+
+        .flame.blown {
+            animation: smokeOut 0.8s forwards;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.08) rotate(1deg); }
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 8px rgba(255,165,0,0.5); }
+            100% { box-shadow: 0 0 15px rgba(255,165,0,0.8); }
+        }
+        @keyframes smokeOut {
+            0% { transform: scale(1) translateY(0); opacity: 0.8; filter: blur(0px); }
+            40% { transform: scale(0.6) translateY(-8px); opacity: 0.4; filter: blur(1px); }
+            100% { transform: scale(0.1) translateY(-20px); opacity: 0; }
+        }
+
+        .smoke {
+            position: absolute;
+            width: 6px;
+            height: 18px;
+            background: rgba(220, 220, 220, 0.7);
+            border-radius: 50%;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke.active {
+            animation: riseSmoke 2s ease-out forwards;
+        }
+
+        @keyframes riseSmoke {
+            0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+            50% { opacity: 0.4; transform: translate(-30%, -15px) scale(1.4); }
+            100% { opacity: 0; transform: translate(-10%, -35px) scale(2); }
+        }
+
+        .cake-tier {
+            position: absolute;
+            border-radius: 7px 7px 3px 3px;
+            box-shadow: 0 4px 10px rgba(112, 43, 67, 0.1);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cake-top {
+            width: 90px;
+            height: 38px;
+            background: #fce2db;
+            top: 4px;
+            z-index: 3;
+            border-bottom: 4px solid #dfb0a3;
+        }
+
+        .cake-bottom {
+            width: 122px;
+            height: 48px;
+            background: #f8c9bc;
+            top: 42px;
+            z-index: 2;
+            border-bottom: 4px solid #cc9686;
+        }
+
+        .frosting-drip {
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: #9d2e4f;
+            border-radius: 0 0 5px 5px;
+            top: 0;
+        }
+
+        .cake-decoration {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            top: 13px;
+            color: #fff;
+            font-size: 0.4rem;
+            opacity: 0.8;
+        }
+
+        .cake-stand {
+            position: absolute;
+            width: 138px;
+            height: 7px;
+            background: #e2c079;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            z-index: 1;
+        }
+
+        .cake-hint {
+            font-size: 0.75rem;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-top: 10px;
+            background: #fbf0ec;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            animation: pulse-hint 1.8s infinite;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes pulse-hint {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Wish Message Body - Responsive Typography */
+        .wish-message {
+            text-align: center;
+            line-height: 1.6;
+            margin: 16px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            padding: 0 8px;
+        }
+
+        .msg-para-1 {
+            font-weight: 500;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0;
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+        }
+
+        .divider span {
+            width: 35px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+        }
+
+        .msg-para-2 {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.6;
+        }
+
+        /* Subtle Bottom Ornament instead of buttons */
+        .bottom-decor {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            margin-top: 10px;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        .bottom-decor i {
+            margin: 0 3px;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(92, 27, 52, 0.95);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid var(--accent);
+            width: max-content;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Viewport responsive fine-tuning for taller modern displays */
+        @media (max-height: 740px) {
+            .wish-title { font-size: 2.8rem; }
+            .wish-name { font-size: 1.4rem; }
+            .interactive-cake { margin-top: 14px; width: 110px; height: 90px; }
+            .cake-top { width: 80px; height: 34px; }
+            .cake-bottom { width: 110px; height: 44px; }
+            .cake-stand { width: 124px; }
+            .wish-message { font-size: 0.96rem; margin: 10px 0; }
+            .divider { margin: 8px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Falling Petals Background -->
+    <div class="ambient-bg" id="ambient-bg"></div>
+
+    <div class="stage">
+        <!-- Envelope Stage -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap-top" id="flapTop"></div>
+                <div class="wax-seal" id="waxSeal">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="flap-bottom"></div>
+            </div>
+            <div class="envelope-prompt">TAP TO OPEN THE CARD ✨</div>
+        </div>
+
+        <!-- Birthday Wish Card -->
+        <div class="card-container" id="birthdayCard">
+            <div class="card-inner-border"></div>
+
+            <div class="wish-header">
+                <h1 class="wish-title">Happy Birthday,</h1>
+                <h2 class="wish-name">Sapna Ma'am! 🎂</h2>
+            </div>
+
+            <!-- Interactive Candle & Cake -->
+            <div class="cake-container">
+                <div class="interactive-cake" id="cake" onclick="blowCandle()">
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                        <div class="smoke" id="smoke"></div>
+                    </div>
+                    <div class="cake-tier cake-top">
+                        <div class="frosting-drip"></div>
+                        <div class="cake-decoration">
+                            <span>✦</span><span>✿</span><span>✦</span><span>✿</span>
+                        </div>
+                    </div>
+                    <div class="cake-tier cake-bottom">
+                        <div class="frosting-drip" style="background:#85223e; height: 12px;"></div>
+                        <div class="cake-decoration" style="top: 18px;">
+                            <span>❀</span><span>✦</span><span>❀</span><span>✦</span><span>❀</span>
+                        </div>
+                    </div>
+                    <div class="cake-stand"></div>
+                </div>
+                <div class="cake-hint" id="cakeHint">
+                    <i class="fas fa-wind"></i> Tap the candle flame to blow it out!
+                </div>
+            </div>
+
+            <!-- Heartfelt Wish -->
+            <div class="wish-message">
+                <p class="msg-para-1">
+                    "Thank you for always leading with such grace, patience and kindness. Working under your guidance has been a truly wonderful learning experience for me."
+                </p>
+                <div class="divider">
+                    <span></span> ✦ ❀ ✦ <span></span>
+                </div>
+                <p class="msg-para-2">
+                    "May this year bring you endless happiness, good health, and all the success you truly deserve. Wishing you a beautiful year ahead!"
+                </p>
+            </div>
+
+            <!-- Bottom Elegant Ornament -->
+            <div class="bottom-decor">
+                <i class="fas fa-star"></i> ❀ ✦ ❀ <i class="fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span id="toastMsg">Make a wish, Sapna Ma'am! 🌟</span>
+    </div>
+
+    <script>
+        // Ambient falling petals
+        const ambientBg = document.getElementById('ambient-bg');
+        for (let i = 0; i < 20; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('ambient-petal');
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.width = `${Math.random() * 12 + 8}px`;
+            petal.style.height = `${Math.random() * 12 + 8}px`;
+            petal.style.animationDelay = `${Math.random() * 8}s`;
+            petal.style.animationDuration = `${Math.random() * 6 + 7}s`;
+            ambientBg.appendChild(petal);
+        }
+
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const birthdayCard = document.getElementById('birthdayCard');
+        const flapTop = document.getElementById('flapTop');
+        const waxSeal = document.getElementById('waxSeal');
+        const flame = document.getElementById('flame');
+        const smoke = document.getElementById('smoke');
+        const cakeHint = document.getElementById('cakeHint');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        let candleBlown = false;
+
+        // Open envelope animation
+        envelopeWrapper.addEventListener('click', () => {
+            waxSeal.style.transform = 'translate(-50%, -15%) scale(0.1)';
+            waxSeal.style.opacity = '0';
+            flapTop.style.transform = 'rotateX(180deg) translateY(-10px)';
+            
+            setTimeout(() => {
+                envelopeWrapper.style.transform = 'scale(0.9) translateY(-30px)';
+                envelopeWrapper.style.opacity = '0';
+                
+                setTimeout(() => {
+                    envelopeWrapper.classList.add('hidden');
+                    birthdayCard.classList.add('visible');
+                    triggerConfetti();
+                }, 350);
+            }, 450);
+        });
+
+        function triggerConfetti() {
+            const duration = 2.0 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.75 },
+                    colors: ['#5c1b34', '#d4af37', '#e094a3']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.75 },
+                    colors: ['#5c1b34', '#d4af37', '#e094a3']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Candle interaction
+        function blowCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+            flame.classList.add('blown');
+            smoke.classList.add('active');
+            cakeHint.innerHTML = '<i class="fas fa-check-circle"></i> Candle blown! Make a wish! ✨';
+            cakeHint.style.color = '#2e7d32';
+            cakeHint.style.borderColor = '#81c784';
+            cakeHint.style.background = '#e8f5e9';
+            
+            confetti({
+                particleCount: 120,
+                spread: 75,
+                origin: { y: 0.5 },
+                colors: ['#d4af37', '#b33857', '#ff8da1', '#ffd700']
+            });
+
+            showToast("✨ Make a wish, Sapna Ma'am! Wishing you endless success! 🌟");
+        }
+
+        function showToast(msg) {
+            toastMsg.innerHTML = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
